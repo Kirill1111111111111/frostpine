@@ -89,7 +89,10 @@ public final class FestivalBlock extends Block implements EntityBlock {
         loot.add(asStack(entity));
         if (!gift && entity.stage() >= 0) {
             loot.add(new ItemStack(Content.item("sapling")));
-            entity.trim().nonEmptyItemsCopy().forEach(loot::add);
+            entity.trim().nonEmptyItemsCopy().forEach(item -> {
+                item.remove(Content.PATH.get());
+                loot.add(item);
+            });
         }
         return loot;
     }

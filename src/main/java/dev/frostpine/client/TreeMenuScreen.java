@@ -82,7 +82,7 @@ public final class TreeMenuScreen extends AbstractContainerScreen<TreeMenu> {
         g.enableScissor(left+6,top+18,split-1,top+h-19);
         Viewport.draw(g,tree,cx,top+h*.5f+3,pixels*16,yaw,pitch,height*.5f);
         g.disableScissor();
-        g.drawCenteredString(font,title,cx,top+10,WARM);
+        g.drawCenteredString(font,"Новогодняя ёлка",cx,top+10,WARM);
         g.drawCenteredString(font,"ЛКМ  ·  Вращать",cx,top+h-18,SEA);
         g.drawCenteredString(font,"Украшения",mid,top+10,WARM);
         tex(g,"tree",mid-55,top+22,110,h-83);
@@ -178,6 +178,7 @@ public final class TreeMenuScreen extends AbstractContainerScreen<TreeMenu> {
     }
 
     @Override public boolean mouseClicked(double x,double y,int button) {
+        if (tree()==null) return true;
         if (editor!=null) return editor.mouseClicked(x,y,button);
         if (button==1 && selected>=0) { selected=-1; return true; }
         int idx=inventoryIndex(x,y);
@@ -186,10 +187,8 @@ public final class TreeMenuScreen extends AbstractContainerScreen<TreeMenu> {
             String kind=Trim.name(stack);
             if (Trim.flexible(kind)) {
                 for (int i=Trim.BRANCHES;i<Trim.SLOTS;i++) if(at(i).isEmpty()) {
-                    editor=new TreeDecorate3DScreen(menu,tree(),idx,i,stack.copyWithCount(1),()->editor=null);
-                    editor.init(minecraft,width,height);
-                    drawer=0;
-                    selected=-1;
+                    startEditor(idx, i, stack);
+
                     return true;
                 }
                 inventory.player.displayClientMessage(Component.literal("Снимите одну из шести нитей"),true);
@@ -203,6 +202,13 @@ public final class TreeMenuScreen extends AbstractContainerScreen<TreeMenu> {
             else place(target);
         } else if (x<split) rotating=true;
         return true;
+    }
+
+    void startEditor(int idx, int dest, ItemStack stack) {
+        editor=new TreeDecorate3DScreen(menu,tree(),idx,dest,stack.copyWithCount(1),()->editor=null);
+        editor.init(minecraft,width,height);
+        drawer=0;
+        selected=-1;
     }
 
     private void place(int target) {

@@ -23,7 +23,11 @@ repositories {
 neoForge {
     version = '21.1.268'
     runs {
-        client { client() }
+        client {
+            client()
+            systemProperty 'frostpine.preview', providers.gradleProperty('preview').getOrElse('false')
+            systemProperty 'frostpine.playtest', providers.gradleProperty('playtest').getOrElse('false')
+        }
         server { server(); programArgument '--nogui' }
         gameTestServer { type = 'gameTestServer'; systemProperty 'neoforge.enabledGameTestNamespaces', 'frostpine' }
     }
@@ -34,4 +38,12 @@ neoForge {
 
 dependencies {
     implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.5'
+}
+
+// NeoForge discovers tests through mod scanning. Keep fixtures out of the distributed mod.
+sourceSets.main.java.srcDir 'src/gametest/java'
+sourceSets.main.resources.srcDir 'src/gametest/resources'
+tasks.named('jar') {
+    exclude 'dev/frostpine/WinterTests*.class', 'dev/frostpine/PlayTest*.class', 'dev/frostpine/client/PreviewTest*.class',
+            'data/frostpine/structure/winter_lab.nbt'
 }

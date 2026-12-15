@@ -43,7 +43,7 @@ public final class Trim {
     }
 
     public static double radius(int stage, double height) {
-        return RADII[stage] * (1.14 - 1.08 * height) + .25;
+        return RADII[stage] * (1.14 - 1.08 * height) + .5 + stage*.32;
     }
 
     public static Vec3 position(int stage, int key) {
@@ -53,7 +53,7 @@ public final class Trim {
     }
 
     public static Vec3 branch(int stage, int slot) {
-        return slot == 0 ? new Vec3(0, TreeRules.height(stage)+1, 0) : position(stage, BRANCH[slot]);
+        return slot == 0 ? new Vec3(0, TreeRules.height(stage)+.5, 0) : position(stage, BRANCH[slot]);
     }
 
     public static List<Vec3> trace(int stage, List<Integer> path) {
@@ -63,7 +63,7 @@ public final class Trim {
         for (int i = 1; i < path.size(); i++) {
             int a = path.get(i-1), b = path.get(i);
             int angle = Math.floorMod(b/1000 - a/1000 + 180, 360) - 180;
-            int n = Math.max(1, (int)Math.ceil(Math.abs(angle)/30.0));
+            int n = Math.max(1, (int)Math.ceil(Math.abs(angle)/22.5));
             for (int j = 1; j <= n; j++) {
                 double t = (double)j/n;
                 points.add(position(stage, point(a/1000 + angle*t, ((a%1000)*(1-t)+(b%1000)*t)/1000)));

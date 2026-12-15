@@ -14,7 +14,6 @@ final class Viewport {
     private static final FestivalEntity GIFT = new FestivalEntity(BlockPos.ZERO,Content.GIFT.get().defaultBlockState());
 
     static void gift(GuiGraphics g, ItemStack gift, float cx, float cy, float scale, float yaw, float pitch, boolean shake) {
-        GIFT.setLevel(Minecraft.getInstance().level);
         GIFT.tagVisible = gift.has(Content.LABEL.get());
         GIFT.shaking = shake;
         draw(g,GIFT,cx,cy,scale,yaw,pitch,8);

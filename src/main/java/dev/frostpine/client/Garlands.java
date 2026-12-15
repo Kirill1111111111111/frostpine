@@ -17,7 +17,7 @@ final class Garlands {
         pose.pushPose();
         pose.translate(.5,0,.5);
         pose.scale(1/16f, 1/16f, 1/16f);
-        double time = tree.getLevel().getGameTime() + tick;
+        double time = (tree.hasLevel() ? tree.getLevel().getGameTime() : 0) + tick;
         for (int i = 0; i < Math.min(contents.getSlots(), Trim.SLOTS); i++) {
             ItemStack stack = contents.getStackInSlot(i);
             String id = Trim.name(stack);
@@ -34,9 +34,9 @@ final class Garlands {
                     if (j > 0) {
                         Vec3 from = points.get(j-1);
                         draw(pose,buffers,light,overlay,stack, id.equals("tinsel") ? "ribbon" : "cord",
-                                lights ? 0xffffff : rgb, from,p, lights ? 6 : 9);
+                                lights ? 0xffffff : rgb, from,p, lights ? 14 : 12);
                     }
-                    if (lights) draw(pose,buffers,light,overlay,stack,"bulb",rgb,p,null,2.3f);
+                    if (lights) draw(pose,buffers,light,overlay,stack,"bulb",rgb,p,null,3.4f);
                     if (id.equals("rain")) draw(pose,buffers,light,overlay,stack,"strand",rgb,p,
                             p.add(0,-Math.min(p.y-9,4+j%4),0),6);
                 }

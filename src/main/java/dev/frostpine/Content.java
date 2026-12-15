@@ -66,7 +66,13 @@ public final class Content {
         TABS.register("winter", () -> CreativeModeTab.builder()
                 .title(Component.literal("Frostpine"))
                 .icon(() -> new ItemStack(item("sapling")))
-                .displayItems((params, out) -> CATALOG.values().forEach(entry -> out.accept(entry.get())))
+                .displayItems((params, out) -> CATALOG.forEach((id, entry) -> {
+                    var sample = new ItemStack(entry.get());
+                    if (id.equals("gift")) {
+                        sample.set(WRAPPED.get(), ItemContainerContents.fromItems(List.of(new ItemStack(Items.COOKIE))));
+                    }
+                    out.accept(sample);
+                }))
                 .build());
         DATA.register(bus);
         BLOCKS.register(bus);
