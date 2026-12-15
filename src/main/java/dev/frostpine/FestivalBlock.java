@@ -73,8 +73,7 @@ public final class FestivalBlock extends Block implements EntityBlock {
     }
 
     static InteractionResult inspect(FestivalEntity entity, Player player) {
-        if (!player.level().isClientSide) player.displayClientMessage(
-                net.minecraft.network.chat.Component.literal("Frostpine • " + entity.treeLevel()), true);
+        if (player instanceof net.minecraft.server.level.ServerPlayer server) TreeMenu.open(server, entity);
         return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 

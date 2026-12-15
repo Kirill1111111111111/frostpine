@@ -29,7 +29,7 @@ public final class FestivalEntity extends BlockEntity implements GeoBlockEntity 
 
     public <T> void put(DataComponentType<T> key, T value) {
         setComponents(DataComponentMap.builder().addAll(components()).set(key, value).build());
-        setChanged();
+        if (level != null && !level.isClientSide) setChanged();
     }
 
     public void sync() {
