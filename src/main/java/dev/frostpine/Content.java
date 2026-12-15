@@ -28,6 +28,13 @@ public final class Content {
     public static final Supplier<DataComponentType<ItemContainerContents>> WRAPPED = inventory("wrapped");
     public static final Supplier<DataComponentType<ItemContainerContents>> TRIM = inventory("trim");
 
+    public static final Supplier<DataComponentType<Label>> LABEL = DATA.registerComponentType("label", b -> b.persistent(Label.CODEC));
+    public static final Supplier<DataComponentType<List<Integer>>> PALETTE = DATA.registerComponentType("palette",
+            b -> b.persistent(Codec.intRange(0, 0xffffff).listOf(1, 8)));
+    public static final Supplier<DataComponentType<Integer>> MODE = DATA.registerComponentType("mode", b -> b.persistent(Codec.intRange(0, 3)));
+    public static final Supplier<DataComponentType<List<Integer>>> PATH = DATA.registerComponentType("path",
+            b -> b.persistent(Codec.intRange(0, 359999).listOf(2, Trim.MAX_POINTS)));
+
     private static Supplier<DataComponentType<ItemContainerContents>> inventory(String name) {
         return DATA.registerComponentType(name, b -> b.persistent(ItemContainerContents.CODEC)
                 .networkSynchronized(ItemContainerContents.STREAM_CODEC));
@@ -52,6 +59,10 @@ public final class Content {
         add("pot", () -> new DisplayItem(POT.get(), "pot", 16));
         add("gift", () -> new DisplayItem(GIFT.get(), "gift", 1));
         add("sapling", () -> new FestiveItem("sapling"));
+        for (String name : List.of("wrapping", "bauble", "icicle", "pinecone", "star", "garland", "multicolor", "rgb", "tinsel", "rain"))
+            add(name, () -> new FestiveItem(name));
+        Workshop.MOBS.forEach(mob -> add(mob + "_ornament", () -> new FestiveItem(mob + "_ornament")));
+        Workshop.BOSSES.forEach(mob -> add(mob + "_trophy", () -> new FestiveItem(mob + "_trophy")));
         TABS.register("winter", () -> CreativeModeTab.builder()
                 .title(Component.literal("Frostpine"))
                 .icon(() -> new ItemStack(item("sapling")))

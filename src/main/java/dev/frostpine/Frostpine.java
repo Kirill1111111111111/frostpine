@@ -11,6 +11,7 @@ public final class Frostpine {
 
     public Frostpine(IEventBus bus) {
         Content.register(bus);
+        Workshop.register(bus);
         bus.addListener(DisplaySync::register);
         NeoForge.EVENT_BUS.addListener(DisplaySync::watch);
         NeoForge.EVENT_BUS.addListener(DisplaySync::leaves);

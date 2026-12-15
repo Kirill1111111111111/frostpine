@@ -33,7 +33,7 @@ record DisplaySync(BlockPos pos, int stage, ItemContainerContents trim, boolean 
     }
 
     private static DisplaySync snapshot(FestivalEntity display) {
-        return new DisplaySync(display.getBlockPos(), display.stage(), display.trim(), display.tagVisible);
+        return new DisplaySync(display.getBlockPos(), display.stage(), display.trim(), display.components().has(Content.LABEL.get()));
     }
 
     static void send(ServerLevel server, FestivalEntity display) {

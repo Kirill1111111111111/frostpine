@@ -40,6 +40,10 @@ public final class FestivalBlock extends Block implements EntityBlock {
     }
 
     @Override public void setPlacedBy(Level world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        if (world instanceof net.minecraft.server.level.ServerLevel server) server.scheduleTick(pos, this, 2);
+    }
+
+    @Override protected void tick(BlockState state, net.minecraft.server.level.ServerLevel world, BlockPos pos, net.minecraft.util.RandomSource random) {
         if (world.getBlockEntity(pos) instanceof FestivalEntity entity) entity.sync();
     }
 

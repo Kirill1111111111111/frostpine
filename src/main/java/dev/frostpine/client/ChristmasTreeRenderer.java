@@ -32,5 +32,6 @@ public final class ChristmasTreeRenderer extends GeoBlockRenderer<FestivalEntity
             return;
         }
         super.render(fir, tick, pose, buffers, light, overlay);
+        if (fir.stage() >= 0) Garlands.render(fir, tick, pose, buffers, light, overlay);
     }
 }
